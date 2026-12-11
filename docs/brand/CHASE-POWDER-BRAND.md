@@ -2,7 +2,7 @@
 
 ## 1. About this document
 
-This document supplements CHASE-POWDER-BRIEF.md and captures
+This document supplements [PRODUCT-BRIEF.md](../PRODUCT-BRIEF.md) and captures
 the subsequent brand exploration and creative decisions.
 
 Where branding decisions differ between the two documents,
@@ -1015,6 +1015,9 @@ the branding conversation.
 
 ### Original brand concept board
 
+This earlier concept board is described here for historical context.
+The revised version is the board in this repository.
+
 Included:
 
 - Window Seat logo concept.
@@ -1033,6 +1036,8 @@ This tagline was not selected as the primary tagline.
 
 ### Revised horizontal brand lockup
 
+[Revised horizontal lockup](references/Chase-Powder-Retro-Ski-Badge-1.png)
+
 Included:
 
 - Window Seat emblem.
@@ -1045,6 +1050,9 @@ Included:
 
 ### GitHub organization icon
 
+[512 px avatar](references/Chase-Powder-Retro-Airline-Avatar.png) and
+[larger square lockup](references/Chase-Powder-Retro-Airline-Emblem-2.png)
+
 Included:
 
 - Square evergreen composition.
@@ -1054,6 +1062,8 @@ Included:
 - Orange period.
 
 ### Revised brand concept board
+
+[Revised brand concept board](references/Chase-Powder-Retro-Airline-Brand-Board.png)
 
 Updated the original concept board to incorporate:
 
@@ -1089,20 +1099,11 @@ They have not been:
 The visual reference files should be supplied alongside
 this document when beginning production design work.
 
-## 21. Potential asset organization
+## 21. Asset organization
 
-When production brand assets are developed, consider
-a lightweight structure within the existing repository.
-
-Example:
-
-assets/
-  brand/
-    references/
-    logos/
-    icons/
-    social/
-    guidelines/
+Keep the original explorations in [references/](references/).
+Put approved exports needed by the plugin in `plugin/assets/`
+when those assets are ready for packaging.
 
 Potential assets:
 
@@ -1120,8 +1121,6 @@ Potential assets:
 - SVG production assets.
 - PNG exports.
 - Brand reference boards.
-
-This directory structure is illustrative.
 
 Do not create unnecessary repositories or complex asset
 management infrastructure at this stage.

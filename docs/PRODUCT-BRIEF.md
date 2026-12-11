@@ -2,9 +2,9 @@
 
 ## 1. About this document
 
-This document captures the initial product discovery, brainstorming, architectural discussions, branding decisions, and proposed functionality for Chase Powder.
+This document captures the initial product discovery, brainstorming, architectural discussions, and proposed functionality for Chase Powder.
 
-It is intended to provide a Codex development agent with sufficient context to begin planning and developing the product without requiring the original conversation.
+It gives development collaborators the product context needed without access to the original conversation.
 
 Some decisions have been finalized. Others are proposals, illustrative examples, or opportunities for future development. Do not interpret every idea in this document as an approved implementation requirement.
 
@@ -12,32 +12,9 @@ The project owner is a Senior UX Designer, avid skier, and mountain biker who in
 
 ## 2. Product identity and branding
 
-### Finalized branding
-
 **Product name:** Chase Powder
 
-**GitHub organization:** chase-powder
-
-**Initial repository:** chase-powder-plugin
-
-**Organization description:**
-
-An AI-powered powder-chasing toolkit for finding upcoming snowstorms, evaluating travel options, and automating personalized powder alerts.
-
-**Plugin repository description:**
-
-Give your AI the skills to chase powder. Less searching, more face shots.
-
-The plugin description is intentionally more playful and brand-oriented than the organization description.
-
-### Brand personality
-
-- Authentic ski culture.
-- Adventurous and enthusiastic.
-- Approachable rather than overly technical.
-- Occasionally irreverent.
-- Practical and trustworthy when communicating forecasts, costs, and travel logistics.
-- Avoid generic AI marketing language.
+Use the [brand guide](brand/CHASE-POWDER-BRAND.md) for current positioning, taglines, voice, visual identity, and organization and repository copy. The final repository description is open.
 
 The name Chase Powder was chosen over Powder Chase because it is an imperative. It describes an action someone wants their AI agent to perform.
 
@@ -49,8 +26,6 @@ These are available for future use but are not finalized:
 - Find the snow. Figure out how to get there.
 - Find storms, plan trips, and score more powder days.
 - Turbocharge your ski season.
-
-The preferred tagline is **Less searching, more face shots.**
 
 No trademark, domain availability, or competitive naming investigation has been completed.
 
@@ -65,7 +40,7 @@ The motivation is that traditional ski trip planning requires a person to indepe
 1. Monitor mountain-specific weather forecasts.
 2. Identify significant upcoming snowfall events.
 3. Determine which resorts are likely to benefit.
-4. Identify travel dates that maximize powder skiing opportunities.
+4. Identify travel dates that maximize time on the mountain around the storm.
 5. Search for affordable flights or other transportation.
 6. Repeatedly reassess forecasts and travel costs as conditions evolve.
 
@@ -91,13 +66,11 @@ Instead, it should:
 
 If there is no qualifying snowfall event, there is generally no reason to perform an airfare search.
 
-A cheap flight is not necessarily valuable to a powder skier. A somewhat more expensive flight that provides access to several excellent powder days may represent a much better opportunity.
-
-The product should optimize for the overall skiing opportunity, not merely the lowest airfare.
+A higher fare may be worthwhile if it provides access to several excellent powder days. Evaluate airfare in the context of the overall powder opportunity.
 
 ## 5. Product vision
 
-Chase Powder is an AI-native toolkit that helps skiers discover, evaluate, and act on powder skiing opportunities.
+Chase Powder helps skiers and snowboarders find upcoming snowfall, evaluate travel options, and decide when a powder trip is worth pursuing.
 
 It should support both immediate searches and proactive monitoring.
 
@@ -109,7 +82,7 @@ Chase Powder is not itself:
 - A travel agency.
 - An airline booking platform.
 - An avalanche forecasting service.
-- A guarantee of skiing conditions.
+- A guarantee of mountain conditions.
 
 It synthesizes information from available sources and helps users make informed decisions.
 
@@ -131,7 +104,7 @@ There are two independent dimensions to the product's primary use cases.
 
 #### On-demand search
 
-The user wants to find a powder skiing opportunity immediately.
+The user wants to find a powder opportunity immediately.
 
 Example requests:
 
@@ -139,7 +112,7 @@ Example requests:
 - Find me somewhere to ski next weekend.
 - I want to chase some damn powder.
 - Is there enough snow coming to Utah to justify a trip?
-- Find the best powder skiing opportunity within my travel budget.
+- Find the best powder opportunity within my travel budget.
 
 The agent performs a search immediately and presents its findings.
 
@@ -170,9 +143,11 @@ Watch Alta, Snowbird, Brighton, and Solitude throughout January and February. Le
 
 The user knows when they can ski but is flexible about where.
 
+A destination can be left open. An origin and trip constraints, such as maximum travel time and whether flying is acceptable, can bound the candidate resorts. Searching by travel time from a home region is a follow-up to the fixed-destination prototype.
+
 Example:
 
-I have next Friday and Monday off. Find the best powder skiing opportunity in the western United States for under $600 in airfare.
+I have next Friday and Monday off. Find the best powder opportunity in the western United States for under $600 in airfare.
 
 ### Combined use cases
 
@@ -238,11 +213,9 @@ Purpose: provide discoverability and act as the conversational equivalent of a p
 
 The menu should explain what the plugin can do without requiring the user to memorize skill names or slash commands.
 
-Suggested presentation:
+Suggested presentation. For any tagline, use the [brand guide](brand/CHASE-POWDER-BRAND.md).
 
 **Chase Powder**
-
-Less searching, more face shots.
 
 **Chase now**
 
@@ -491,6 +464,7 @@ Potential parameters:
 - Target resorts.
 - Target ski regions.
 - Geographic search boundaries.
+- Preferred and fallback origin airports, with ground travel to each airport considered when comparing options.
 
 ### Snowfall parameters
 
@@ -521,6 +495,7 @@ Potential parameters:
 - Maximum driving duration.
 - Maximum flight connections.
 - Preferred airlines.
+- Optional pass product, with date-specific resort access as a preference or an explicit pass-only filter.
 
 ### Cost parameters
 
@@ -805,7 +780,7 @@ If a platform cannot suppress notifications for scheduled executions, the plugin
 
 Reports should be concise, actionable, transparent, and easy to scan.
 
-Prioritize the information that helps a skier decide whether an opportunity is worth pursuing.
+Prioritize the information that helps skiers and snowboarders decide whether an opportunity is worth pursuing.
 
 Use standard Markdown as a portable presentation format. Avoid relying on proprietary interface components for essential information.
 
@@ -1148,73 +1123,17 @@ The plugin is currently the product, so product documentation should live in the
 
 A separate documentation or umbrella repository can be introduced later if multiple products create a genuine need for shared documentation.
 
-## 21. Local development and Codex setup
+## 21. Development workspace
 
-### Local folder structure
+This repository is the entire project. Clone it independently on each computer outside cloud-synchronized folders. Codex and Claude Code can both work from the clone root. A parent workspace can be reconsidered when the project needs additional repositories.
 
-Use a parent directory named chase-powder.
-
-The parent directory is a container for independent Git repositories.
-
-Initial structure:
-
-- Development/
-  - chase-powder/
-    - chase-powder-plugin/
-
-Potential future structure:
-
-- Development/
-  - chase-powder/
-    - chase-powder-plugin/
-    - chase-powder-web/
-    - chase-powder-api/
-    - chase-powder-mcp/
-
-The actual location of the Development directory is determined by the project owner.
-
-Do not initialize Git in the parent chase-powder directory.
-
-Each child repository should remain an independent Git repository.
-
-Do not introduce Git submodules or nested repository dependencies without a demonstrated need.
-
-### Codex project
-
-The Codex project should be named Chase Powder.
-
-Initially, the chase-powder-plugin repository should be its primary working folder.
-
-Future repositories may be associated with the same Codex project if supported by the installed Codex client.
-
-Verify current Codex project and multi-folder capabilities rather than relying on assumptions about the UI.
-
-### Development documentation
-
-Potential initial documentation files:
-
-- README.md — public-facing product overview, installation, and usage.
-- AGENTS.md — development instructions for AI coding agents.
-- CHANGELOG.md — canonical release history.
-- docs/product.md — maintained product definition.
-- docs/roadmap.md — prioritized development roadmap.
-- docs/architecture.md — architectural decisions and implementation approach.
-
-This brief may serve as the starting point for those documents.
-
-Avoid unnecessary duplication between documentation files.
-
-Do not prematurely create a complex documentation hierarchy.
+See [AGENTS.md](../AGENTS.md) for development guidance and [current status](STATUS.md) for the next development steps.
 
 ## 22. Proposed plugin directory structure
 
-The following is conceptual, not an approved or verified platform-specific plugin layout.
+The [current repository layout](STATUS.md#repository-layout) places the prototype under `plugin/`. The following illustrates possible contents of that package as the product grows. Platform-specific packaging is still open.
 
-- chase-powder-plugin/
-  - README.md
-  - AGENTS.md
-  - CHANGELOG.md
-  - LICENSE
+- plugin/
   - skills/
     - menu/
       - SKILL.md
@@ -1236,7 +1155,6 @@ The following is conceptual, not an approved or verified platform-specific plugi
   - examples/
     - utah.yaml
     - japan.yaml
-  - docs/
 
 The exact directory structure should follow the verified requirements of the selected Agent Skills specification and initial plugin distribution platform.
 
@@ -1442,8 +1360,7 @@ The user remains responsible for verifying current conditions and making travel 
 ### Established decisions
 
 - Product name: Chase Powder.
-- Brand tagline: Less searching, more face shots.
-- Repository description: Give your AI the skills to chase powder. Less searching, more face shots.
+- Branding follows the [brand guide](brand/CHASE-POWDER-BRAND.md).
 - Snowfall first, airfare second.
 - Support both immediate searches and recurring monitoring.
 - Use reusable runtime configurations.
@@ -1485,35 +1402,6 @@ The user remains responsible for verifying current conditions and making travel 
 - Final MVP feature boundary.
 - Future website, application, API, or MCP server.
 
-## 28. Instructions for the development agent
+## 28. Development guidance
 
-Use this document as the foundation for product planning and implementation.
-
-Do not immediately implement every proposed feature.
-
-Begin by:
-
-1. Inspecting the existing repository and development environment.
-2. Identifying current, verified Agent Skills and plugin packaging conventions.
-3. Investigating relevant capabilities and limitations of the intended initial host platform.
-4. Identifying the simplest viable architecture that preserves the product's long-term portability.
-5. Proposing an initial MVP scope.
-6. Identifying dependencies, blockers, assumptions, and technical risks.
-7. Proposing an appropriate repository and documentation structure.
-8. Establishing a prioritized implementation plan.
-
-Present the proposed architecture, MVP scope, and consequential decisions to the project owner for review before committing to a substantial implementation.
-
-Distinguish verified technical capabilities from assumptions.
-
-Do not silently resolve important product decisions that remain open.
-
-Avoid unnecessary questions about minor implementation details. Use reasonable, reversible defaults where appropriate and document them.
-
-Favor simplicity, maintainability, clarity, and real-world usefulness over architectural sophistication.
-
-The initial objective is not to build the world's most comprehensive ski travel platform.
-
-The initial objective is to help someone get more powder days with less effort.
-
-**Less searching, more face shots.**
+Read [AGENTS.md](../AGENTS.md) for working practices and [current status](STATUS.md) for verified findings, open decisions, and next steps.
