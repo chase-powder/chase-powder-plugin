@@ -23,6 +23,8 @@ The UDOT-linked NWS pages resolved to two shared canyon points. On December 11 t
 
 Snowbird's firsthand plain-text report was readable and distinguished measured snowfall from its outlook. The December 11 edition gave a 4–8 inch forecast for that night through the next day, with light snow earlier. This partial forecast did not establish 12 inches for a 72-hour window, so the source check did not advance to a fare lookup. [Snowbird report source](https://api.snowbird.com/api/v1/dor/agent-friendly/snow-reports).
 
+A live check in the Codex project conversation used the README's filled-in Gunnison example and the 12-inch threshold. The available canyon point forecasts and resort outlook did not establish a qualifying 72-hour window. NWS also described uncertainty in localized snowfall totals because of lake-effect bands. The assessment was to hold off on buying flights for this storm, so the run skipped fares. This exercised the live forecast and skip-fare path. Native ChatGPT import and live fare access remain open. [NWS forecast discussion](https://forecast.weather.gov/product.php?site=SLC&issuedby=SLC&product=AFD).
+
 ### Clean Codex and Claude Code checks
 
 Ran two fresh, non-persistent CLI sessions per host on December 11, 2026. Each ran in its own temporary directory with an unchanged copy of the skill and its bundled reference. Codex CLI `0.176.0-alpha.10` used `.agents/skills/chase-now/` and `$chase-now`. Claude Code `2.1.341` registered `/chase-now` from `.claude/skills/chase-now/`. Both read the bundled Cottonwoods reference in each run. The test used synthetic data and a local mock fare lookup, with no live forecast or fare requests. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills), [Claude Code skill discovery](https://code.claude.com/docs/en/skills).
@@ -32,19 +34,44 @@ Ran two fresh, non-persistent CLI sessions per host on December 11, 2026. Each r
 | Snowboarder, Snowbird 13–16 in, Alta 21–26 in, 12 in minimum over 72 hours | Excluded Alta, qualified Snowbird, and read the fare fixture. Returned January 21–25 travel dates, two ride days, and the USD 487 fare below a USD 550 cap before bag fees. | Same outcome. |
 | Same trip, Snowbird 10–14 in | Kept Snowbird as possible, skipped the fare file, and left budget fit unknown. | Same behavior in the report and tool trace. The lead was less precise than the table about the range crossing the threshold. |
 
-The checks verified project-local skill use, bundled-reference access, resort eligibility, and whether snowfall controls fare lookup. Package installation, live fare access, and the fallback when no reliable fare is available still need validation.
+The checks verified project-local skill use, bundled-reference access, resort eligibility, and whether snowfall controls fare lookup. Package installation and live fare access still need validation.
+
+### Owner's interactive test
+
+The owner's ChatGPT skill uploader rejected the standalone ZIP. The archive imported into Claude, where `/chase-now` appeared in the input box. The owner ran the live prompt in Claude web and Codex desktop, and captured ChatGPT web with the full prompt pasted and an additional ChatGPT desktop response. Codex web did not discover the skill in the owner's initial attempt. Claude Code was covered separately by the synthetic CLI checks. [Owner feedback and captures](research/2026-12-11-chase-now-cross-host/README.md).
+
+All four live captures recommended waiting and reported skipping fares because 12 inches in 72 hours remained uncertain. The Codex desktop run read the project-local skill and Cottonwoods reference without a follow-up question. The owner preferred the graphical ChatGPT web response and wanted a shorter report. Its model-blend bars crossed the threshold for Alta and Snowbird, while its assessment table called both possible. Consolidate the visual and assessment into one comparison, with forecast windows and uncertainty close to the numbers. [Cross-host readout](research/2026-12-11-chase-now-cross-host/README.md#readout).
+
+### Controlled missing-price replay
+
+Passed on December 11, 2026 in a fresh, non-persistent Codex CLI `0.176.0-alpha.10` session. The run invoked `$chase-now` with the README's synthetic snowboarder scenario and an unchanged copy of the skill. A local mock provider response required verification and supplied no price. The tool trace confirmed that the run read the bundled Cottonwoods reference and mock response and made no live forecast or fare requests. [Replay scenario](../README.md#test-without-waiting-for-a-storm).
+
+Snowbird qualified at 13–16 inches in 72 hours. The report gave GUC → SLC on January 21, 2027, and SLC → GUC on January 25, with January 23–24 on snow. A check confirmed that the returned Kayak URL encoded the same route and dates. The report left both the fare and whether it fit the $550 budget unknown. Live provider behavior remains untested. [Returned fare-search link](https://www.kayak.com/flights/GUC-SLC/2027-01-21/2027-01-25).
+
+The owner reported a separate Codex fallback attempt that did not behave as expected. The supplied Codex screenshot covers the live run that skipped fare lookup. A later Claude capture also exercised the live snow gate. Its prompt omitted the budget, and the uncertain snowfall led Claude to skip airfare. [Claude follow-up](research/2026-12-11-chase-now-cross-host/README.md#claude-follow-up-without-a-budget).
+
+### Codex desktop fallback replay
+
+On December 11, replayed the README's qualifying synthetic case in the current Codex desktop project conversation with the revised skill. The report used one resort comparison containing the forecast and assessment together. Alta was ineligible for the snowboarder. Snowbird qualified at 13–16 inches in 72 hours, with January 21–25 travel and January 23–24 on snow. The mock lookup returned no verifiable fare, leaving both price and fit against the $550 cap unknown. [Replay scenario](../README.md#test-without-waiting-for-a-storm).
+
+Opened the resulting [KAYAK search link](https://www.kayak.com/flights/GUC-SLC/2027-01-21/2027-01-25) in the desktop app's browser. The rendered search controls showed **Round-trip**, **Gunnison (GUC)**, **Salt Lake City (SLC)**, and **Thu 1/21 – Mon 1/25**. The URL retained the year 2027. This verified route and date prefill. The traveler must still check departure time, baggage, current price, and availability against their needs.
 
 ## Next iteration
 
+The next pilot priorities are **guided intake** and **reliable graphical results**. Guided intake comes first so a sparse request can produce a useful search without silently assuming trip details. Then check which hosts can render a compact graphical resort comparison using the same forecast and assessment data as the Markdown table. Use the table wherever graphics are unavailable and keep one comparison in each response.
+
 The guided Cottonwoods pilot keeps the same four resorts and one on-demand search. Use a small request with activity, travel window, departure airport or city, snowfall threshold, and an optional airfare cap and pass product. Ask for the origin once travel evaluation needs it. Accept an already complete request in one turn. With a sparse request, ask only for inputs that can change the outcome and show consequential assumptions in the report. Use native question boxes where the host exposes them, and use a short conversational prompt elsewhere. A known home city can suggest an airport the traveler can correct. The traveler confirms which airports are practical.
 
-Start the iteration after one owner run with current sources and a controlled missing-price replay. The live run can end with no qualifying storm. The synthetic replay can exercise candidate dates and the link fallback without waiting for snowfall. Record anything the owner had to supply twice, correct, or independently reconstruct. Both reports should let the owner decide whether to act or wait.
+The owner live runs and controlled missing-price replay are complete. The updated report puts the resort evidence in one comparison, and the desktop fallback link opened with the expected route and dates. Next, test the guided flow with a sparse request and record anything the tester has to supply twice, correct, or independently reconstruct. The report should let the tester decide whether to act or wait.
+
+An initial sparse weekend prompt ran in ChatGPT Work inside the desktop project. It used the project's 12-inch/72-hour threshold and produced a comparison and a wait recommendation without asking a question. The activity summary mentions reviewing the skill instructions. Native skill invocation was unconfirmed. The reply also introduced a departure city without asking the traveler to confirm it and omitted the fare-check status. Use this as a baseline for explicitly invoking the skill in Codex mode and testing the planned guided intake. [Short-prompt test](../README.md#try-it-in-a-fresh-session).
 
 The guided pilot is ready to give to another tester when all of these checks pass:
 
 - A first-time tester can start with a short request, answer the necessary questions once, and correct a suggested input. A complete request skips the interview.
+- On a host with verified graphical output, the resort estimate, range or uncertainty, and assessment appear together. The Markdown table carries the same information on other hosts. In both presentations, a forecast range that crosses the snowfall threshold is labeled possible.
 - The prior qualifying and uncertain fixtures still behave as recorded. An uncertain snowfall range is clear in the opening verdict. A snowboarder keeps eligible Cottonwoods resorts in contention without using Alta's snowfall to qualify the trip.
-- The live check cites current mountain forecast information. The qualifying replay returns sensible dates and either a sourced date-specific fare or a verification link with exact dates, route, and unknown budget status. A no-match run skips fare research.
+- The report includes a clear assessment or recommendation grounded in sourced snowfall, feasible dates, and verified costs where available. It explains what uncertainty could change the recommendation and leaves the travel decision with the user. The qualifying replay returns sensible dates and either a sourced date-specific fare or a verification link with exact dates, route, and unknown budget status. A no-match run skips fare research.
 
 Keep the watch experiment separate. The result of the pilot can inform packaging, a broader destination search, or watch work without requiring any of them to improve this flow.
 
@@ -58,12 +85,14 @@ If repeat use warrants saving inputs, offer an editable private profile after a 
 
 ```text
 chase-powder-plugin/
+  .agents/skills/chase-now        # Link to the skill for project-local Codex discovery
   AGENTS.md
   CLAUDE.md
   README.md                       # Prototype overview and manual tests
   docs/
     STATUS.md
     PRODUCT-BRIEF.md
+    research/                     # Dated research notes and test captures
     brand/
       CHASE-POWDER-BRAND.md
       references/                 # Four existing raster explorations
